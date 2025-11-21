@@ -1,40 +1,574 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanta Marketing Co. | Proposal for GetDumpsterBags.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+        }
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .chart-fallback {
+            display: none;
+            color: #888888;
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .card {
+            background-color: #111111;
+            border: 1px solid #222;
+            border-radius: 0rem;
+            padding: 1.5rem;
+            height: 100%;
+            transition: border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            border-color: #444;
+        }
+        .stat-card {
+            background-color: #ffffff;
+            color: #000000;
+            border-radius: 0rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+        .checklist-checkbox {
+            min-width: 1.25rem;
+            height: 1.25rem;
+            border: 1px solid #555;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .highlight-text {
+            color: #b0b0b0;
+        }
+        .video-concept-card {
+            background: #0a0a0a;
+            border-left: 2px solid #333;
+            padding: 1rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <header class="border-b border-gray-800 bg-black sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gray-900 border border-gray-700 flex items-center justify-center overflow-hidden">
+                     <span class="text-2xl font-bold text-gray-500">V</span>
+                </div>
+                <h1 class="text-2xl font-bold tracking-widest uppercase">Vanta Marketing Co.</h1>
+            </div>
+            <h2 class="hidden md:block text-sm font-semibold text-gray-500 uppercase tracking-wider">Proposal for GetDumpsterBags.com</h2>
+        </nav>
+    </header>
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+        <section class="mb-12">
+            <div class="card md:col-span-2 lg:col-span-3 border-l-4 border-white">
+                <h2 class="section-title">The Opportunity</h2>
+                <p class="text-gray-400 leading-relaxed text-lg">
+                    The waste management market is ripe for disruption. Traditional dumpsters are archaic, expensive, and immobile.
+                    <strong class="text-white">GetDumpsterBags.com</strong> offers the agility the modern market demands.
+                    Our proposal is simple: we build the engine, you handle the volume. We operate on a performance basis because we don't just believe in your product—we bet on it.
+                </p>
+            </div>
+        </section>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <div class="card lg:col-span-2">
+                <h3 class="font-bold text-lg mb-4 text-center text-gray-300">Total Addressable Market (Annual)</h3>
+                <div class="chart-container" data-chart="market">
+                    <div class="chart-fallback">Loading chart…</div>
+                    <canvas id="marketChart" aria-label="Market size chart" role="img"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="font-bold text-lg mb-4 text-center text-gray-300">Audience Split</h3>
+                <div class="chart-container" data-chart="audience">
+                    <div class="chart-fallback">Loading chart…</div>
+                    <canvas id="audienceChart" aria-label="Audience mix chart" role="img"></canvas>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center uppercase tracking-widest">80% B2B Focus | 20% B2C Volume</p>
+            </div>
+            <div class="card md:col-span-2 lg:col-span-3">
+                <h3 class="section-title">Competitive Matrix</h3>
+                <div class="chart-container" style="max-width: 700px;" data-chart="competitor">
+                    <div class="chart-fallback">Loading chart…</div>
+                    <canvas id="competitorChart" aria-label="Competitive matrix radar" role="img"></canvas>
+                </div>
+                <p class="text-gray-400 mt-4 text-sm text-center">
+                    We dominate on <span class="text-white font-bold">Cost</span> and <span class="text-white font-bold">Accessibility</span>.
+                </p>
+            </div>
+        </div>
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-8 border-white pl-6">Phase 1: The Algorithm Training</h2>
+            <div class="card mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-gray-800 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">90-Day Runway</h3>
+                        <p class="text-gray-500 text-sm">Rapid Testing & Audience Segmentation</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 px-4 py-2 bg-white text-black font-bold text-sm uppercase tracking-wider">
+                        Objective: Data Acquisition
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2">Month 1: The Probe</h4>
+                        <p class="text-gray-400 text-sm">We buy data, not sales. We test 10-15 ad creatives against broad audiences (Home Improvement, Construction). We install the Pixel to track every site visitor.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2">Month 2: The Pattern</h4>
+                        <p class="text-gray-400 text-sm">The algorithm identifies your "perfect customer." We kill losing ads and re-allocate budget to the winners. Cost-per-click drops; lead quality rises.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2">Month 3: The Scale</h4>
+                        <p class="text-gray-400 text-sm">Lookalike Audiences are deployed. We target people mathematically similar to your existing buyers. Revenue volume scales significantly here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                 <h3 class="font-bold text-lg mb-4 text-center text-gray-300">Projected Lead Velocity</h3>
+                <div class="chart-container" style="max-width: 800px; height: 250px;" data-chart="lead">
+                    <div class="chart-fallback">Loading chart…</div>
+                    <canvas id="leadChart" aria-label="Lead velocity line chart" role="img"></canvas>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-8 border-white pl-6">Phase 2: Strategic Content Production</h2>
+            <p class="text-gray-400 mb-8">We don't just "make ads." We create visual proofs of value that solve specific pain points for each customer segment. These assets will fuel our outreach in Phase 3.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card">
+                    <h3 class="text-lg font-bold text-white mb-2 border-b border-gray-800 pb-2">Pro Landscaping</h3>
+                    <p class="text-xs text-gray-400 mb-4 h-12"><strong>Pain Point:</strong> Inefficiency. Wasting man-hours driving debris to the dump daily.</p>
+                    <div class="video-concept-card mb-4">
+                        <h4 class="text-sm font-bold text-white mb-1">Video Concept: "The Mobile Dumpster"</h4>
+                        <p class="text-xs text-gray-400">Split screen: One crew wasting time driving to the landfill vs. a crew filling a GetDumpsterBag and moving immediately to the next job.</p>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-auto"><strong>Value Prop:</strong> "Keep your crew earning, not driving. We handle the waste."</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-lg font-bold text-white mb-2 border-b border-gray-800 pb-2">Home Remodel (DIY)</h3>
+                    <p class="text-xs text-gray-400 mb-4 h-12"><strong>Pain Point:</strong> Aesthetics & Damage. Fear of a metal dumpster cracking the driveway.</p>
+                    <div class="video-concept-card mb-4">
+                        <h4 class="text-sm font-bold text-white mb-1">Video Concept: "Reclaim Your Driveway"</h4>
+                        <p class="text-xs text-gray-400">Time-lapse of a garage cleanout. Shows the bag fitting perfectly in a corner, leaving room for the car, unlike a steel bin.</p>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-auto"><strong>Value Prop:</strong> "The dumpster that respects your home. No scratches, no blocked driveways."</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-lg font-bold text-white mb-2 border-b border-gray-800 pb-2">Construction Companies</h3>
+                    <p class="text-xs text-gray-400 mb-4 h-12"><strong>Pain Point:</strong> Accessibility. Tight job sites where trucks can't fit dumpsters.</p>
+                    <div class="video-concept-card mb-4">
+                        <h4 class="text-sm font-bold text-white mb-1">Video Concept: "Go Where Dumpsters Can't"</h4>
+                        <p class="text-xs text-gray-400">Drone footage or dynamic shots of a bag being placed in a tight alley, a backyard, or lifted via crane. Visualizing extreme versatility.</p>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-auto"><strong>Value Prop:</strong> "Solve your logistical nightmares. If you can point to it, we can pick it up."</p>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-8 border-white pl-6">Phase 3: Partnership Acquisition Protocols</h2>
+            <p class="text-gray-400 mb-8">With our content assets ready, we initiate deep outreach to build the B2B pipeline. Our objective is <span class="text-white font-bold">Recurring Revenue Partnerships</span>.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card border-t-4 border-gray-500">
+                    <h3 class="text-2xl font-bold text-white mb-4">Protocol A: "Sniper" Email Outreach</h3>
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-3">Goal: Securing Preferred Vendor Status</h4>
+                        <p class="text-sm text-gray-400 mb-4">We target companies with >3 active job sites to secure 12-month agreements.</p>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox text-xs">✓</div>
+                            <p class="text-sm text-gray-300"><strong>Research:</strong> Identify current job sites via permit pulls.</p>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-checkbox text-xs">✓</div>
+                            <p class="text-sm text-gray-300"><strong>The Ask:</strong> "Can we be the exclusive backup for when your main dumpsters are full or can't fit?"</p>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-3">Execution Targets</h4>
+                        <div class="bg-gray-900 p-4 mb-2 border-l-2 border-gray-700">
+                            <p class="text-xs text-gray-400 uppercase mb-1">Target Volume</p>
+                            <p class="text-white font-bold text-xl">100 Tailored Emails / Week</p>
+                        </div>
+                        <div class="bg-gray-900 p-4 mb-2 border-l-2 border-gray-700">
+                            <p class="text-xs text-gray-400 uppercase mb-1">Send Strategy</p>
+                            <p class="text-white font-bold">20/Day (Mon-Fri) @ 8:15 AM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card border-t-4 border-white">
+                    <h3 class="text-2xl font-bold text-white mb-4">Protocol B: Targeted Call Blocks</h3>
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-3">Goal: Multi-Site Contracts</h4>
+                        <p class="text-sm text-gray-400 mb-4">We only call decision-makers who can authorize fleet-wide or multi-site adoption.</p>
+                         <div class="checklist-item">
+                            <div class="checklist-checkbox text-xs">✓</div>
+                            <p class="text-sm text-gray-300"><strong>Target:</strong> Commercial GCs, Property Managers, Franchise Owners.</p>
+                        </div>
+                         <div class="checklist-item">
+                            <div class="checklist-checkbox text-xs">✓</div>
+                            <p class="text-sm text-gray-300"><strong>The Pitch:</strong> "Eliminate the 48-hour wait for dumpster swaps. We are same-day flexible."</p>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-3">Weekly KPI Targets</h4>
+                        <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+                            <div class="bg-gray-900 p-2 border border-gray-800">
+                                <p class="text-xs text-gray-500 mb-1">Dials</p>
+                                <p class="text-xl font-bold text-white">25</p>
+                                <p class="text-[10px] text-gray-400">Per Week</p>
+                            </div>
+                            <div class="bg-gray-900 p-2 border border-gray-800">
+                                <p class="text-xs text-gray-500 mb-1">Convos</p>
+                                <p class="text-xl font-bold text-white">6</p>
+                                <p class="text-[10px] text-gray-400">Meaningful</p>
+                            </div>
+                            <div class="bg-white p-2 border border-gray-800">
+                                <p class="text-xs text-gray-800 mb-1 font-bold">Conversions</p>
+                                <p class="text-xl font-bold text-black">3</p>
+                                <p class="text-[10px] text-gray-800 font-bold">Meetings/Sales</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 italic text-center">Focus: High Conversion Partnerships</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12">
+            <div class="card">
+                <h2 class="section-title">Seasonal Deployment Calendar</h2>
+                <div class="overflow-x-auto">
+                    <div class="grid grid-cols-4 min-w-[600px] text-center gap-4">
+                        <div class="p-4 border border-gray-800 bg-gray-900">
+                            <h4 class="font-bold text-white mb-2">Spring (Mar-May)</h4>
+                            <p class="text-xs text-gray-400 mb-3">"The Awakening"</p>
+                            <ul class="text-xs text-left space-y-2 text-gray-300">
+                                <li class="border-l-2 border-white pl-2"><strong>Meta Ads:</strong> Scale budget. Creative focus: Yard Waste & Cleaning.</li>
+                                <li class="border-l-2 border-white pl-2"><strong>Email:</strong> Blast Landscapers for bulk pricing.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 border border-gray-800 bg-black">
+                            <h4 class="font-bold text-white mb-2">Summer (Jun-Aug)</h4>
+                            <p class="text-xs text-gray-400 mb-3">"Maximum Volume"</p>
+                            <ul class="text-xs text-left space-y-2 text-gray-300">
+                                <li class="border-l-2 border-white pl-2"><strong>Referrals:</strong> Push "Give $20/Get $20" flyer with every bag delivery.</li>
+                                <li class="border-l-2 border-white pl-2"><strong>Meta Ads:</strong> Retargeting site visitors aggressively.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 border border-gray-800 bg-gray-900">
+                            <h4 class="font-bold text-white mb-2">Fall (Sep-Nov)</h4>
+                            <p class="text-xs text-gray-400 mb-3">"The Harvest"</p>
+                            <ul class="text-xs text-left space-y-2 text-gray-300">
+                                <li class="border-l-2 border-white pl-2"><strong>Cold Calls:</strong> Target GCs rushing to finish exterior work.</li>
+                                <li class="border-l-2 border-white pl-2"><strong>Email:</strong> "End of Year" budget utilization offers.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 border border-gray-800 bg-black">
+                            <h4 class="font-bold text-white mb-2">Winter (Dec-Feb)</h4>
+                            <p class="text-xs text-gray-400 mb-3">"Relationship Building"</p>
+                            <ul class="text-xs text-left space-y-2 text-gray-300">
+                                <li class="border-l-2 border-white pl-2"><strong>Partnerships:</strong> Meetings with supply stores for Spring placement.</li>
+                                <li class="border-l-2 border-white pl-2"><strong>Sales:</strong> Lock in annual contracts with Property Mgrs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="text-center p-6 mt-8 border-t border-gray-900 text-gray-600 text-xs">
+            <p>&copy; 2025 Vanta Marketing Co. | Luke Sine | Confidential Strategy</p>
+        </footer>
+    </main>
+    <script>
+        const showFallback = (canvasId, message) => {
+            const canvas = document.getElementById(canvasId);
+            const fallback = canvas?.closest('.chart-container')?.querySelector('.chart-fallback');
+            if (fallback) {
+                fallback.textContent = message;
+                fallback.style.display = 'block';
+            }
+        };
 
-		<title>reveal.js</title>
+        const hideFallback = (canvasId) => {
+            const canvas = document.getElementById(canvasId);
+            const fallback = canvas?.closest('.chart-container')?.querySelector('.chart-fallback');
+            if (fallback) {
+                fallback.style.display = 'none';
+            }
+        };
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+        const initCharts = () => {
+            if (typeof Chart === 'undefined') {
+                document.querySelectorAll('.chart-container canvas').forEach(canvas => {
+                    showFallback(canvas.id, 'Chart failed to load');
+                });
+                console.error('Chart.js did not load.');
+                return;
+            }
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
-			</div>
-		</div>
+            const colorWhite = '#ffffff';
+            const colorLightGray = '#cccccc';
+            const colorMidGray = '#666666';
+            const colorDarkGray = '#333333';
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            const wrapLabels = (labels, maxWidth) => {
+                return labels.map(label => {
+                    if (label.length <= maxWidth) return label;
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + word).length > maxWidth) {
+                            lines.push(currentLine.trim());
+                            currentLine = word + ' ';
+                        } else {
+                            currentLine += word + ' ';
+                        }
+                    });
+                    lines.push(currentLine.trim());
+                    return lines;
+                });
+            };
+            Chart.defaults.color = '#888';
+            Chart.defaults.borderColor = '#333';
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+            const marketCanvas = document.getElementById('marketChart');
+            const marketCtx = marketCanvas?.getContext('2d');
+            if (!marketCtx) {
+                showFallback('marketChart', 'Unavailable');
+            } else {
+                hideFallback('marketChart');
+                new Chart(marketCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['DIY Home Renovation', 'Pro Landscaping', 'SME Construction'],
+                    datasets: [{
+                        label: 'Market Value ($M)',
+                        data: [450, 300, 600],
+                        backgroundColor: [colorLightGray, colorMidGray, colorWhite],
+                        borderColor: [colorWhite, colorWhite, colorWhite],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#222' },
+                            ticks: { callback: function(value) { return '$' + value + 'M'; } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+                });
+            }
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+            const audienceCanvas = document.getElementById('audienceChart');
+            const audienceCtx = audienceCanvas?.getContext('2d');
+            if (!audienceCtx) {
+                showFallback('audienceChart', 'Unavailable');
+            } else {
+                hideFallback('audienceChart');
+                new Chart(audienceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['B2B (Contractors)', 'B2C (Homeowners)'],
+                    datasets: [{
+                        data: [80, 20],
+                        backgroundColor: [colorWhite, colorDarkGray],
+                        borderColor: '#000',
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: { callbacks: { title: tooltipTitleCallback } },
+                        legend: { position: 'bottom', labels: { color: '#fff' } }
+                    }
+                }
+                });
+            }
+
+            const competitorLabels = ['Cost-Effectiveness', 'Convenience', 'Load Capacity', 'Accessibility', 'Brand Recognition'];
+            const competitorCanvas = document.getElementById('competitorChart');
+            const competitorCtx = competitorCanvas?.getContext('2d');
+            if (!competitorCtx) {
+                showFallback('competitorChart', 'Unavailable');
+            } else {
+                hideFallback('competitorChart');
+                new Chart(competitorCtx, {
+                type: 'radar',
+                data: {
+                    labels: wrapLabels(competitorLabels, 16),
+                    datasets: [
+                        {
+                            label: 'GetDumpsterBags',
+                            data: [9, 9, 7, 10, 3],
+                            fill: true,
+                            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                            borderColor: colorWhite,
+                            pointBackgroundColor: colorWhite,
+                        },
+                        {
+                            label: 'Bagster (WM)',
+                            data: [7, 8, 6, 8, 9],
+                            fill: true,
+                            backgroundColor: 'rgba(100, 100, 100, 0.2)',
+                            borderColor: colorMidGray,
+                            pointBackgroundColor: colorMidGray,
+                        },
+                        {
+                            label: 'Traditional Dumpster',
+                            data: [5, 4, 10, 3, 8],
+                            fill: true,
+                            backgroundColor: 'rgba(50, 50, 50, 0.2)',
+                            borderColor: colorDarkGray,
+                            pointBackgroundColor: colorDarkGray,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: { callbacks: { title: tooltipTitleCallback } },
+                        legend: { position: 'bottom', labels: { color: '#fff' } }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: '#333' },
+                            grid: { color: '#333' },
+                            pointLabels: { color: '#ccc', font: { size: 10 } },
+                            ticks: { backdropColor: 'transparent' }
+                        }
+                    }
+                }
+                });
+            }
+
+            const leadCanvas = document.getElementById('leadChart');
+            const leadCtx = leadCanvas?.getContext('2d');
+            if (!leadCtx) {
+                showFallback('leadChart', 'Unavailable');
+            } else {
+                hideFallback('leadChart');
+                new Chart(leadCtx, {
+                type: 'line',
+                data: {
+                    labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+                    datasets: [{
+                        label: 'Qualified Leads',
+                        data: [15, 30, 70, 120, 180, 250],
+                        fill: true,
+                        borderColor: colorWhite,
+                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                        tension: 0.3,
+                        pointBackgroundColor: '#000',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#222' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+                });
+            }
+        };
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(initCharts, 0);
+        } else {
+            document.addEventListener('DOMContentLoaded', initCharts);
+        }
+    </script>
+</body>
 </html>
+
